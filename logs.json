@@ -1,0 +1,392 @@
+[
+  {
+    "timestamp": "2026-02-12T03:20:49.182163Z",
+    "user": "charlie",
+    "host": "app1",
+    "event_type": "login_attempt",
+    "status": "success",
+    "src_ip": "198.51.100.5"
+  },
+  {
+    "timestamp": "2026-02-12T03:20:49.395042Z",
+    "user": "charlie",
+    "host": "server2",
+    "event_type": "login_attempt",
+    "status": "failed",
+    "src_ip": "203.0.113.10"
+  },
+  {
+    "timestamp": "2026-02-12T03:20:50.185247Z",
+    "user": "bob",
+    "host": "server1",
+    "event_type": "login_attempt",
+    "status": "failed",
+    "src_ip": "77.22.10.44"
+  },
+  {
+    "timestamp": "2026-02-12T03:20:50.591492Z",
+    "user": "bob",
+    "host": "backup1",
+    "event_type": "login_attempt",
+    "status": "success",
+    "src_ip": "198.51.100.5"
+  },
+  {
+    "timestamp": "2026-02-12T03:20:51.187428Z",
+    "user": "bob",
+    "host": "db1",
+    "event_type": "login_attempt",
+    "status": "failed",
+    "src_ip": "77.22.10.44"
+  },
+  {
+    "timestamp": "2026-02-12T03:20:51.772198Z",
+    "user": "alice",
+    "host": "app1",
+    "event_type": "accessed_host",
+    "host_target": "server2"
+  },
+  {
+    "timestamp": "2026-02-12T03:20:52.190486Z",
+    "user": "alice",
+    "host": "server1",
+    "event_type": "file_access",
+    "file": "/etc/shadow"
+  },
+  {
+    "timestamp": "2026-02-12T03:20:53.000418Z",
+    "user": "dave",
+    "host": "db1",
+    "event_type": "accessed_host",
+    "host_target": "server2"
+  },
+  {
+    "timestamp": "2026-02-12T03:20:53.193237Z",
+    "user": "bob",
+    "host": "server2",
+    "event_type": "login_attempt",
+    "status": "failed",
+    "src_ip": "198.51.100.5"
+  },
+  {
+    "timestamp": "2026-02-12T03:20:54.180801Z",
+    "user": "charlie",
+    "host": "backup1",
+    "event_type": "c2_heartbeat",
+    "dst_ip": "10.0.0.5"
+  },
+  {
+    "timestamp": "2026-02-12T03:20:54.208938Z",
+    "user": "dave",
+    "host": "server2",
+    "event_type": "login_attempt",
+    "status": "failed",
+    "src_ip": "203.0.113.10"
+  },
+  {
+    "timestamp": "2026-02-12T03:20:55.243264Z",
+    "user": "alice",
+    "host": "app1",
+    "event_type": "login_attempt",
+    "status": "failed",
+    "src_ip": "203.0.113.10"
+  },
+  {
+    "timestamp": "2026-02-12T03:20:55.389045Z",
+    "user": "bob",
+    "host": "db1",
+    "event_type": "c2_heartbeat",
+    "dst_ip": "77.22.10.44"
+  },
+  {
+    "timestamp": "2026-02-12T03:20:56.246406Z",
+    "user": "charlie",
+    "host": "app1",
+    "event_type": "login_attempt",
+    "status": "failed",
+    "src_ip": "198.51.100.5"
+  },
+  {
+    "timestamp": "2026-02-12T03:20:56.593569Z",
+    "user": "dave",
+    "host": "server2",
+    "event_type": "priv_change",
+    "detail": "uid->0 or sudo granted"
+  },
+  {
+    "timestamp": "2026-02-12T03:20:57.249292Z",
+    "user": "charlie",
+    "host": "server2",
+    "event_type": "file_access",
+    "file": "/etc/passwd"
+  },
+  {
+    "timestamp": "2026-02-12T03:20:57.771006Z",
+    "user": "charlie",
+    "host": "db1",
+    "event_type": "c2_heartbeat",
+    "dst_ip": "10.0.0.5"
+  },
+  {
+    "timestamp": "2026-02-12T03:20:58.251574Z",
+    "user": "charlie",
+    "host": "server2",
+    "event_type": "file_access",
+    "file": "/etc/passwd"
+  },
+  {
+    "timestamp": "2026-02-12T03:20:58.985749Z",
+    "user": "bob",
+    "host": "backup1",
+    "event_type": "login_attempt",
+    "status": "failed",
+    "src_ip": "45.66.77.88"
+  },
+  {
+    "timestamp": "2026-02-12T03:20:59.253992Z",
+    "user": "dave",
+    "host": "app1",
+    "event_type": "file_access",
+    "file": "/etc/passwd"
+  },
+  {
+    "timestamp": "2026-02-12T03:21:00.172934Z",
+    "user": "bob",
+    "host": "app1",
+    "event_type": "login_attempt",
+    "status": "failed",
+    "src_ip": "10.0.0.5"
+  },
+  {
+    "timestamp": "2026-02-12T03:21:00.256896Z",
+    "user": "bob",
+    "host": "server2",
+    "event_type": "login_attempt",
+    "status": "success",
+    "src_ip": "198.51.100.5"
+  },
+  {
+    "timestamp": "2026-02-12T03:21:01.278460Z",
+    "user": "alice",
+    "host": "server1",
+    "event_type": "data_exfil",
+    "file_count": 8,
+    "dst_ip": "77.22.10.44"
+  },
+  {
+    "timestamp": "2026-02-12T03:21:01.403630Z",
+    "user": "bob",
+    "host": "db1",
+    "event_type": "malware_write",
+    "file": "ransom_dropper.exe",
+    "src_ip": "203.0.113.10"
+  },
+  {
+    "timestamp": "2026-02-12T03:21:02.285078Z",
+    "user": "alice",
+    "host": "server2",
+    "event_type": "login_attempt",
+    "status": "failed",
+    "src_ip": "203.0.113.10"
+  },
+  {
+    "timestamp": "2026-02-12T03:21:02.605076Z",
+    "user": "bob",
+    "host": "server1",
+    "event_type": "login_attempt",
+    "status": "failed",
+    "src_ip": "10.0.0.5"
+  },
+  {
+    "timestamp": "2026-02-12T03:21:03.290860Z",
+    "user": "charlie",
+    "host": "db1",
+    "event_type": "login_attempt",
+    "status": "failed",
+    "src_ip": "77.22.10.44"
+  },
+  {
+    "timestamp": "2026-02-12T03:21:03.774346Z",
+    "user": "charlie",
+    "host": "server1",
+    "event_type": "login_attempt",
+    "status": "success",
+    "src_ip": "198.51.100.5"
+  },
+  {
+    "timestamp": "2026-02-12T03:21:04.293438Z",
+    "user": "dave",
+    "host": "backup1",
+    "event_type": "accessed_host",
+    "host_target": "db1"
+  },
+  {
+    "timestamp": "2026-02-12T03:21:04.999361Z",
+    "user": "bob",
+    "host": "db1",
+    "event_type": "login_attempt",
+    "status": "failed",
+    "src_ip": "10.0.0.5"
+  },
+  {
+    "timestamp": "2026-02-12T03:21:05.295491Z",
+    "user": "alice",
+    "host": "app1",
+    "event_type": "login_attempt",
+    "status": "failed",
+    "src_ip": "203.0.113.10"
+  },
+  {
+    "timestamp": "2026-02-12T03:21:06.180675Z",
+    "user": "bob",
+    "host": "backup1",
+    "event_type": "accessed_host",
+    "host_target": "db1"
+  },
+  {
+    "timestamp": "2026-02-12T03:21:06.299810Z",
+    "user": "bob",
+    "host": "backup1",
+    "event_type": "accessed_host",
+    "host_target": "server1"
+  },
+  {
+    "timestamp": "2026-02-12T03:21:07.331745Z",
+    "user": "alice",
+    "host": "server1",
+    "event_type": "malware_write",
+    "file": "ransom_dropper.exe",
+    "src_ip": "77.22.10.44"
+  },
+  {
+    "timestamp": "2026-02-12T03:21:07.402223Z",
+    "user": "dave",
+    "host": "app1",
+    "event_type": "priv_change",
+    "detail": "uid->0 or sudo granted"
+  },
+  {
+    "timestamp": "2026-02-12T03:21:08.334656Z",
+    "user": "alice",
+    "host": "backup1",
+    "event_type": "file_access",
+    "file": "/home/alice/secrets.txt"
+  },
+  {
+    "timestamp": "2026-02-12T03:21:08.609296Z",
+    "user": "alice",
+    "host": "app1",
+    "event_type": "login_attempt",
+    "status": "failed",
+    "src_ip": "203.0.113.10"
+  },
+  {
+    "timestamp": "2026-02-12T03:21:09.336506Z",
+    "user": "alice",
+    "host": "server1",
+    "event_type": "accessed_host",
+    "host_target": "server1"
+  },
+  {
+    "timestamp": "2026-02-12T03:21:09.772694Z",
+    "user": "bob",
+    "host": "app1",
+    "event_type": "login_attempt",
+    "status": "failed",
+    "src_ip": "77.22.10.44"
+  },
+  {
+    "timestamp": "2026-02-12T03:21:10.343389Z",
+    "user": "alice",
+    "host": "backup1",
+    "event_type": "login_attempt",
+    "status": "failed",
+    "src_ip": "45.66.77.88"
+  },
+  {
+    "timestamp": "2026-02-12T03:21:10.997814Z",
+    "user": "alice",
+    "host": "app1",
+    "event_type": "login_attempt",
+    "status": "failed",
+    "src_ip": "203.0.113.10"
+  },
+  {
+    "timestamp": "2026-02-12T03:21:11.347213Z",
+    "user": "alice",
+    "host": "backup1",
+    "event_type": "login_attempt",
+    "status": "failed",
+    "src_ip": "77.22.10.44"
+  },
+  {
+    "timestamp": "2026-02-12T03:21:12.349678Z",
+    "user": "alice",
+    "host": "server1",
+    "event_type": "login_attempt",
+    "status": "failed",
+    "src_ip": "45.66.77.88"
+  },
+  {
+    "timestamp": "2026-02-12T03:21:13.067322Z",
+    "user": "charlie",
+    "host": "server2",
+    "event_type": "login_attempt",
+    "status": "failed",
+    "src_ip": "45.66.77.88"
+  },
+  {
+    "timestamp": "2026-02-12T03:21:13.351958Z",
+    "user": "bob",
+    "host": "server1",
+    "event_type": "login_attempt",
+    "status": "success",
+    "src_ip": "10.0.0.5"
+  },
+  {
+    "timestamp": "2026-02-12T03:21:14.053489Z",
+    "user": "dave",
+    "host": "db1",
+    "event_type": "login_attempt",
+    "status": "failed",
+    "src_ip": "198.51.100.5"
+  },
+  {
+    "timestamp": "2026-02-12T03:21:14.353559Z",
+    "user": "bob",
+    "host": "db1",
+    "event_type": "login_attempt",
+    "status": "failed",
+    "src_ip": "203.0.113.10"
+  },
+  {
+    "timestamp": "2026-02-12T03:21:15.045280Z",
+    "user": "bob",
+    "host": "server1",
+    "event_type": "login_attempt",
+    "status": "success",
+    "src_ip": "77.22.10.44"
+  },
+  {
+    "timestamp": "2026-02-12T03:21:15.356539Z",
+    "user": "bob",
+    "host": "backup1",
+    "event_type": "accessed_host",
+    "host_target": "server1"
+  },
+  {
+    "timestamp": "2026-02-12T03:21:16.392713Z",
+    "user": "bob",
+    "host": "backup1",
+    "event_type": "file_access",
+    "file": "/var/www/html/index.php"
+  },
+  {
+    "timestamp": "2026-02-12T03:21:17.417610Z",
+    "user": "dave",
+    "host": "app1",
+    "event_type": "login_attempt",
+    "status": "failed",
+    "src_ip": "77.22.10.44"
+  }
+]

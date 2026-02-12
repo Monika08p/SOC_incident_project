@@ -1,0 +1,118 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Live SOC Dashboard</title>
+  <style>
+    body{font-family:Arial;margin:18px;background:#f5f7fb}
+    h1{margin-bottom:6px}
+    .grid{display:flex;gap:12px;align-items:flex-start}
+    .panel{background:#fff;padding:12px;border-radius:8px;box-shadow:0 1px 4px rgba(0,0,0,0.06);flex:1}
+    table{width:100%;border-collapse:collapse}
+    th,td{padding:8px;border-bottom:1px solid #eee;text-align:left;font-size:13px}
+    th{background:#fafafa}
+    .Critical{background:#ffecec}
+    .High{background:#fff6e6}
+    .Medium{background:#fffde6}
+    .Low{background:#e9fbe9}
+    .btn{padding:6px 10px;border-radius:5px;border:none;cursor:pointer}
+    .btn-primary{background:#3b82f6;color:#fff}
+    .btn-danger{background:#ef4444;color:#fff}
+    .small{font-size:12px;color:#666}
+    #killchainBox{white-space:pre-wrap;background:#111;color:#fff;padding:8px;border-radius:6px}
+  </style>
+</head>
+<body>
+  <h1>Enterprise SOC — Live Dashboard</h1>
+  <div style="margin-bottom:8px">
+    <button onclick="simulateOnce()" class="btn btn-primary">Simulate 1 event</button>
+    <button onclick="startAutoSim()" class="btn">Start auto-sim (background)</button>
+    <button onclick="stopAutoSim()" class="btn">Stop auto-sim</button>
+    <span class="small">Dashboard updates every 2s.</span>
+  </div>
+
+  <div class="grid">
+    <div class="panel" style="flex:2">
+      <h3>Detected Incidents</h3>
+      <table id="incTable">
+        <thead>
+          <tr><th>User</th><th>Type</th><th>Severity</th><th>Score</th><th>MITRE</th><th>Details</th><th>Actions</th></tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </div>
+
+    <div class="panel" style="flex:1">
+      <h3>Top Alerts</h3>
+      <div id="alerts"></div>
+      <h3 style="margin-top:12px">Kill-chain (select user)</h3>
+      <div id="killchainBox">Click "View Kill-chain" on an incident to load.</div>
+    </div>
+  </div>
+
+<script>
+let autoSim = null;
+
+async function fetchIncidents(){
+  try{
+    const res = await fetch('/get_incidents');
+    const incidents = await res.json();
+    const tbody = document.querySelector('#incTable tbody');
+    tbody.innerHTML = "";
+    let alertsHTML = "";
+    incidents.forEach(inc=>{
+      const tr = document.createElement('tr');
+      tr.className = inc.severity;
+      tr.innerHTML = `
+        <td>${inc.user}</td>
+        <td>${inc.type}</td>
+        <td>${inc.severity}</td>
+        <td>${inc.score}</td>
+        <td><span class="small">${inc.mitre}</span></td>
+        <td>${inc.details}</td>
+        <td>
+          <button class="btn btn-primary" onclick="viewKillchain('${inc.user}')">View Kill-chain</button>
+          <button class="btn" onclick="downloadReport('${inc.user}')">Generate PDF</button>
+        </td>
+      `;
+      tbody.appendChild(tr);
+      if(inc.severity === "Critical" || inc.severity === "High"){
+        alertsHTML += `<div style="margin-bottom:6px"><b>${inc.user}</b> — ${inc.type} — <span style="color:${inc.severity==='Critical'?'#ef4444':'#f59e0b'}">${inc.severity}</span></div>`;
+      }
+    });
+    document.getElementById('alerts').innerHTML = alertsHTML || "<div class='small'>No critical/high alerts</div>";
+  }catch(e){
+    console.error(e);
+  }
+}
+
+function viewKillchain(user){
+  fetch('/killchain/' + encodeURIComponent(user)).then(r=>r.json()).then(data=>{
+    const kc = data.killchain || [];
+    document.getElementById('killchainBox').innerText = kc.length ? kc.join('\n') : "No events for user";
+  });
+}
+
+function downloadReport(user){
+  window.location = '/report/' + encodeURIComponent(user);
+}
+
+function simulateOnce(){
+  fetch('/simulate_once', {method:'POST'}).then(()=>fetchIncidents());
+}
+
+function startAutoSim(){
+  if(autoSim) return;
+  autoSim = setInterval(()=>{ simulateOnce(); }, 1200);
+  alert("Auto-sim started.");
+}
+
+function stopAutoSim(){
+  if(autoSim){ clearInterval(autoSim); autoSim=null; alert("Auto-sim stopped."); }
+}
+
+fetchIncidents();
+setInterval(fetchIncidents, 2000);
+</script>
+</body>
+</html>

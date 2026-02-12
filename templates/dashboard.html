@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Live SOC Dashboard</title>
+    <style>
+        table { border-collapse: collapse; width: 95%; margin:auto; }
+        th, td { border: 1px solid #000; padding: 10px; text-align: left; }
+        th { background-color: #f2f2f2; }
+        .Critical { background-color:#ff6666; }
+        .High { background-color:#ff9933; }
+        .Medium { background-color:#ffff66; }
+        .Low { background-color:#99ff99; }
+    </style>
+</head>
+<body>
+<h2 style="text-align:center;">Live SOC Incident Dashboard</h2>
+<div id="incident-table"></div>
+
+<script>
+async function fetchIncidents(){
+    const res = await fetch('/get_incidents');
+    const data = await res.json();
+    
+    if(data.length === 0){
+        document.getElementById("incident-table").innerHTML = "<p style='text-align:center;'>No incidents detected</p>";
+        return;
+    }
+
+    let html = `<table>
+    <tr><th>User</th><th>Type</th><th>Severity</th><th>Details</th><th>Timeline</th></tr>`;
+
+    data.forEach(inc=>{
+        html += `<tr class="${inc.severity}">
+            <td>${inc.user}</td>
+            <td>${inc.type}</td>
+            <td>${inc.severity}</td>
+            <td>${inc.details}</td>
+            <td>${inc.timeline.join('<br>')}</td>
+        </tr>`;
+    });
+    html += "</table>";
+    document.getElementById("incident-table").innerHTML = html;
+}
+
+// refresh every 5 seconds
+fetchIncidents();
+setInterval(fetchIncidents, 5000);
+</script>
+</body>
+</html>
